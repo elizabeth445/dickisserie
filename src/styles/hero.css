@@ -120,7 +120,7 @@
 }
 .hero-copy h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 300;
   font-size: clamp(48px, 4.6vw, 76px);
   line-height: 0.99;
   letter-spacing: -0.035em;
@@ -132,7 +132,7 @@
   display: block;
 }
 .hero-copy h2 > em {
-  font-weight: 500;
+  font-weight: inherit;
   color: var(--color-accent);
   margin-top: 5px;
 }
@@ -306,9 +306,12 @@
     height: 56.25vw;
   }
 }
-@media (max-width: 350px) {
+@media (max-width: 700px) {
   .hero-copy h2 {
-    font-size: 33px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    font-size: clamp(30px, 8.6vw, 38px);
+    text-align: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

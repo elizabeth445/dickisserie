@@ -175,9 +175,6 @@
   min-height: 54px;
   font-size: 15px;
 }
-.selected-actions .text-link::after {
-  transform-origin: center;
-}
 .featured-photo.mini-waffles img {
   max-width: 165px;
   margin-inline: auto;

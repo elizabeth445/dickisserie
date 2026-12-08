@@ -118,22 +118,10 @@ button:active,
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  position: relative;
-}
-.text-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 7px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0.3);
-  transform-origin: left;
-  transition: transform var(--duration-state) var(--ease-out);
-}
-.text-link:hover::after {
-  transform: scaleX(1);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.3em;
 }
 .icon-button {
   background: transparent;
@@ -970,10 +958,6 @@ button:active,
 .site-footer > .text-link {
   justify-self: end;
   align-items: baseline;
-}
-.site-footer > .text-link::after {
-  top: 1.5em;
-  bottom: auto;
 }
 @media (max-width: 1000px) {
   .bar-section {
