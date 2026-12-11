@@ -69,6 +69,22 @@ export default function App() {
         <AboutSection />
         <VisitSection />
       </main>
+      {cart.count > 0 ? (
+        <button
+          className="floating-cart"
+          aria-label={`Open your bag, ${cart.count} ${cart.count === 1 ? "item" : "items"}`}
+          aria-haspopup="dialog"
+          onClick={() => {
+            setFeedback("");
+            setPanel({ type: "cart" });
+          }}
+        >
+          <Icon name="bag" />
+          <span className="floating-cart-count" aria-hidden="true">
+            {cart.count}
+          </span>
+        </button>
+      ) : null}
       {panel ? (
         <Overlay
           title={

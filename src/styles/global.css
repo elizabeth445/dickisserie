@@ -508,6 +508,47 @@ button:active,
   white-space: nowrap;
   font-size: 14px;
 }
+.floating-cart {
+  position: fixed;
+  z-index: calc(var(--z-header) + 1);
+  right: max(var(--space-6), env(safe-area-inset-right, 0px));
+  bottom: calc(
+    var(--space-6) + var(--space-16) + env(safe-area-inset-bottom, 0px)
+  );
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-button-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-button-primary);
+  color: var(--color-ivory);
+  transition: background var(--duration-fast);
+}
+.floating-cart:hover {
+  background: var(--color-button-hover);
+}
+.floating-cart > .icon {
+  width: 26px;
+  height: 26px;
+}
+.floating-cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 4px;
+  border: 2px solid var(--color-background);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  color: var(--color-background);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
 .empty-bag {
   padding-top: 60px;
 }
@@ -587,12 +628,21 @@ button:active,
   font-size: 16px;
 }
 .remove-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   background: transparent;
-  text-decoration: underline;
-  font-size: 12px;
-  min-height: 44px;
   padding: 0;
   color: var(--color-text-muted);
+  transition: color var(--duration-fast);
+}
+.remove-button:hover {
+  color: var(--color-blush);
+}
+.remove-button .icon {
+  width: 22px;
+  height: 22px;
 }
 .cart-summary {
   margin-top: auto;

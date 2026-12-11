@@ -87,6 +87,50 @@ test("menu filtering, details, quantities, persistence, removal and complete dem
   expect(stored).toEqual({ version: 1, items: [] });
 });
 
+test("floating bag follows scrolling, persists and disappears when emptied", async ({
+  page,
+}) => {
+  await ready(page);
+  const floating = page.locator(".floating-cart");
+  await expect(floating).toHaveCount(0);
+  await page.locator(".selected-actions .primary").click();
+  await expect(floating).toHaveAccessibleName("Open your bag, 1 item");
+  await expect(floating).toHaveCSS("position", "fixed");
+  const initial = await floating.boundingBox();
+  expect(initial).not.toBeNull();
+  for (const id of ["menu", "bar", "visit", "home"]) {
+    await page
+      .locator(`#${id}`)
+      .evaluate((el) =>
+        el.scrollIntoView({ behavior: "instant", block: "start" }),
+      );
+    await expect(floating).toBeVisible();
+    const current = await floating.boundingBox();
+    expect(current?.x).toBeCloseTo(initial!.x, 0);
+    expect(current?.y).toBeCloseTo(initial!.y, 0);
+  }
+  await page.locator(".selected-actions .primary").click();
+  await expect(floating).toHaveAccessibleName("Open your bag, 2 items");
+  await page.reload();
+  await expect(floating).toHaveAccessibleName("Open your bag, 2 items");
+  await floating.click();
+  await expect(
+    page.getByRole("dialog", { name: "Your bag", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".cart-summary strong")).toHaveText("€34");
+  await page.keyboard.press("Escape");
+  await expect(floating).toBeFocused();
+  await floating.click();
+  await page
+    .getByRole("button", { name: "Remove Box of 3 Dick Waffles" })
+    .click();
+  await expect(floating).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("button", { name: "Your bag 0 items", exact: true }),
+  ).toBeFocused();
+});
+
 test("dialog traps focus, Escape closes, background scroll is locked and focus returns", async ({
   page,
 }) => {

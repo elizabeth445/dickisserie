@@ -24,7 +24,10 @@ export function Overlay({
     return () => {
       dialog?.close();
       document.body.style.overflow = previousOverflow;
-      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+      const returnTarget = trigger?.isConnected
+        ? trigger
+        : document.querySelector<HTMLButtonElement>(".cart-trigger");
+      returnTarget?.focus({ preventScroll: true });
     };
   }, []);
   return (

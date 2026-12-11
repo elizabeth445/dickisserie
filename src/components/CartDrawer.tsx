@@ -107,8 +107,9 @@ export function CartDrawer({
                     className="remove-button"
                     onClick={() => cart.remove(item.id)}
                     aria-label={`Remove ${product.name}`}
+                    title={`Remove ${product.name}`}
                   >
-                    Remove
+                    <Icon name="trash" />
                   </button>
                 ) : null}
               </div>

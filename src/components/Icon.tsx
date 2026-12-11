@@ -4,6 +4,7 @@ export function Icon({
 }: {
   name:
     | "bag"
+    | "trash"
     | "plus"
     | "minus"
     | "close"
@@ -22,6 +23,11 @@ export function Icon({
       </>
     ),
     plus: <path d="M12 5v14M5 12h14" />,
+    trash: (
+      <>
+        <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 10v8M14 10v8" />
+      </>
+    ),
     minus: <path d="M5 12h14" />,
     close: <path d="m6 6 12 12M18 6 6 18" />,
     menu: <path d="M4 8h16M4 16h16" />,
