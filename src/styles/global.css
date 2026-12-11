@@ -917,7 +917,6 @@ button:active,
   width: 48%;
   aspect-ratio: 0.76;
   overflow: hidden;
-  border: 8px solid var(--color-background);
   border-radius: var(--radius-arch);
   background: var(--color-background);
 }
@@ -1051,9 +1050,6 @@ button:active,
   }
   .bar-editorial > .text-link {
     margin-top: 12px;
-  }
-  .cocktail-photo {
-    border-width: 6px;
   }
   .visit-section {
     padding-block: 56px;

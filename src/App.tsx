@@ -10,7 +10,11 @@ import { CartDrawer } from "./components/CartDrawer";
 import { useCart, MAX_QUANTITY } from "./hooks/useCart";
 import { type Category, type Product } from "./data/products";
 import { Icon } from "./components/Icon";
-const ReviewTools = lazy(() => import("./components/ReviewTools"));
+const ReviewTools = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(
+  window.location.hostname,
+)
+  ? null
+  : lazy(() => import("./components/ReviewTools"));
 type Panel =
   | { type: "product"; product: Product }
   | { type: "cart" }
@@ -152,9 +156,11 @@ export default function App() {
           </>
         ) : null}
       </div>
-      <Suspense fallback={null}>
-        <ReviewTools />
-      </Suspense>
+      {ReviewTools ? (
+        <Suspense fallback={null}>
+          <ReviewTools />
+        </Suspense>
+      ) : null}
     </>
   );
 }
